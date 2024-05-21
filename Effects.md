@@ -150,6 +150,18 @@ Events:
   * `Sound:` which requires a [Sound Type](https://jd.papermc.io/paper/1.20.6/org/bukkit/Sound.html) in order for it to be applied. This value cannot be empty
   * `Volume:` which requires a float. Must be greater than 0.
   * `Pitch:` which requires a float. Must be greater than 0.
+
+```yaml
+Events:
+  - <Event-Name>:
+      Effects:
+      - PLAY_SOUND:
+        - Sound: ENTITY_ENDERMAN_TELEPORT
+          Volume: 1.5
+          Pitch: 1.0
+```
+```
+
 ## POTION
 - This effect adds a potion effect to the player.
 - The keys required are:
