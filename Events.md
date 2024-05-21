@@ -1,54 +1,6 @@
 This page shows a list of events and the requirement of each event.
 # Events
-## ON_EQUIP
-- This event fires when the armor set is initially equipped. This means the effects will apply when the armor set is equipped.
-- There are no additional event types/actions other than the [Common Event Types](#common-event-types).
 
-```yaml
-Events:
-  - ON_EQUIP:
-      Effects:
-```
-
-## CONSUME
-- This event fires when a player consumes an item (eating/drinking).
-- There are no additional event types/actions other than the [Common Event Types](#common-event-types).
-
-```yaml
-Events:
-  - CONSUME:
-      Effects:
-```
-
-## JUMP
-- This event fires when a player jumps.
-- There are no additional event types/actions other than the [Common Event Types](#common-event-types).
-
-```yaml
-Events:
-  - JUMP:
-      Effects:
-```
-
-## HOOK
-- This event fires when a player casts in/out a fishing rod.
-- There are no additional event types/actions other than the [Common Event Types](#common-event-types).
-
-```yaml
-Events:
-  - HOOK:
-      Effects:
-```
-
-## PLAYER_ELYTRA_BOOST
-- This event fires when a player boosts an elytra with a firework
-- There are no additional event types/actions other than the [Common Event Types](#common-event-types).
-
-```yaml
-Events:
-  - PLAYER_ELYTRA_BOOST:
-      Effects:
-```
 
 ## ATTACK
 - This event fires when a player attacks an entity
@@ -59,12 +11,20 @@ Events:
   - `COMBAT_MOB_PROJECTILE` (Combat to mob by projectile)
   - If none of these are selected, it will default as any melee/projectile to any entity
 
-
-
 ```yaml
 Events:
   - ATTACK:
       Type: COMBAT_PLAYER
+      Effects:
+```
+
+## CONSUME
+- This event fires when a player consumes an item (eating/drinking).
+- There are no additional event types/actions other than the [Common Event Types](#common-event-types).
+
+```yaml
+Events:
+  - CONSUME:
       Effects:
 ```
 
@@ -84,6 +44,37 @@ Events:
       Effects:
 ```
 
+## HOOK
+- This event fires when a player casts in/out a fishing rod.
+- There are no additional event types/actions other than the [Common Event Types](#common-event-types).
+
+```yaml
+Events:
+  - HOOK:
+      Effects:
+```
+
+
+## JUMP
+- This event fires when a player jumps.
+- There are no additional event types/actions other than the [Common Event Types](#common-event-types).
+
+```yaml
+Events:
+  - JUMP:
+      Effects:
+```
+
+## ON_EQUIP
+- This event fires when the armor set is initially equipped. This means the effects will apply when the armor set is equipped.
+- There are no additional event types/actions other than the [Common Event Types](#common-event-types).
+
+```yaml
+Events:
+  - ON_EQUIP:
+      Effects:
+```
+
 ## ON_POTION_EFFECT
 - This event fires when a potion effect is modified on a player
 - There are certain types types/actions other than the [Common Event Types](#common-event-types).
@@ -95,6 +86,16 @@ Events:
       Type: 
       - REGENERATION
       - POISON
+      Effects:
+```
+
+## PLAYER_ELYTRA_BOOST
+- This event fires when a player boosts an elytra with a firework
+- There are no additional event types/actions other than the [Common Event Types](#common-event-types).
+
+```yaml
+Events:
+  - PLAYER_ELYTRA_BOOST:
       Effects:
 ```
 
