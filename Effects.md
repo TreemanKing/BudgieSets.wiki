@@ -160,7 +160,6 @@ Events:
           Volume: 1.5
           Pitch: 1.0
 ```
-```
 
 ## POTION
 - This effect adds a potion effect to the player.
