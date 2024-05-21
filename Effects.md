@@ -1,5 +1,4 @@
 This page shows a list of events and the requirement of each effect.
-# Effects
 ## ACTION_BAR
 - This effect applies an action bar to the player.
 - The keys required are:
