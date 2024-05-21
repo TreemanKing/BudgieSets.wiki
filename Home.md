@@ -1,6 +1,6 @@
 This wiki gives you information on how to create armour set effects on your server. 
 
-###Getting started
+### Getting started
 
 To get BudgieSets, download it and place it in your server's plugin folder.
 
