@@ -16,7 +16,7 @@ Events:
 ## BURN
 - This effect puts/removes fire on the player
 - The keys required are:
-  - `Action-Type:` where you can have `add` or `remove
+  - `Action-Type:` where you can have `add` or `remove`
 - The keys that are optional are:
   - `Time:` how long a burn will be applied for in seconds (20 ticks * seconds). Defaults to 5 seconds if the key is missing.
 
@@ -112,3 +112,83 @@ Events:
         - Amount: -5.0 # Removes 5 hunger bars
 ```
 
+## PARTICLE
+- This effect spawns a particle at the player.
+- The keys required are:
+  *  `Particle:` which requires a [Particle Type](https://jd.papermc.io/paper/1.20.6/org/bukkit/Particle.html) in order for it to be applied.
+  *  `Count:` which requires an `Integer` in order for it to be applied. This represents the amount of particles spawned.
+  *  `Offset:` which requires a `Double` in order for it to be applied. This represents the offset of the particle.
+> [!NOTE]
+> Each particle may have a data field. This data field is different for each particle and this can be found [here](https://jd.papermc.io/paper/1.20.6/org/bukkit/Particle.html).
+- The keys that are optional are:
+  - `Data:` represents a map of data for the certain particle.
+    - `MaterialData as datatype` is represented by `Material:` which represents a certain [Material](https://jd.papermc.io/paper/1.20.6/org/bukkit/material/package-summary.html).
+    - `BlockData as datatype` is represented by `Material:` which represents a certain [Material](https://jd.papermc.io/paper/1.20.6/org/bukkit/material/package-summary.html).
+    - `Integer as datatype` is represented by `Int:`
+    - `Float as datatype` is represented by `Float:`
+    - `Vibration as datatype` is represented by `Arrival-Time:` which is an `Integer`. This represents the arrival time of the vibration represented in ticks.
+    - `Particle.DustTransition as datatype` is represented by `From-Hex:`, `To-Hex:` and `Size:` which is a `String`, `String`, and `Float` respectively. The hex code must be formatted as `#fcba03`.
+    - `Particle.DustOptions as datatype` is represented by `Hex-Color:` and `Size:` which is a `String` and `Float` respectively. The hex code must be formatted as `#fcba03`.
+    - `ItemStack as datatype` is represented by `Material:` which represents a certain [Material](https://jd.papermc.io/paper/1.20.6/org/bukkit/material/package-summary.html).
+
+```yaml
+Events:
+  - <Event-Name>:
+      Effects:
+        - PARTICLE:
+          - Particle: REDSTONE
+            Count: 20
+            Offset: 1.0
+            Data:
+              Hex-Color: "#fcba03"
+              Size: 5.0
+```
+
+## PLAY_SOUND
+- This effect plays a certain sound to the player
+- The keys required are:
+  * `Sound:` which requires a [Sound Type](https://jd.papermc.io/paper/1.20.6/org/bukkit/Sound.html) in order for it to be applied. This value cannot be empty
+  * `Volume:` which requires a float. Must be greater than 0.
+  * `Pitch:` which requires a float. Must be greater than 0.
+## POTION
+- This effect adds a potion effect to the player.
+- The keys required are:
+  * `Action-Type:` where you can have `add` or `remove`.
+  * `Type:` which requires a [Potion Effect Type](https://jd.papermc.io/paper/1.20.6/org/bukkit/potion/PotionEffectType.html) in order for it to be applied. The value cannot be empty.
+  * `Duration:` which requires an `Integer` and represented in seconds (seconds * 20 ticks is the overall duration).
+  * `Amplifier:` which requires an `Integer`. This represents what level the potion effect is.
+  * `Ambient:` which requires an `Boolean (true/false). This makes potion effect produce more, translucent, particles.
+  * `Particles:` which requires an `Boolean (true/false). This shows potion effect particles.
+
+```yaml
+Events:
+  - <Event-Name>:
+      Effects:
+      - PERM_POTION:
+          - Type: HEALTH_BOOST
+            Amplifier: 0
+            Ambient: false
+            Particles: false
+```
+
+## PERM_POTION
+- This effect adds a permanent potion effect to the player.
+- The keys required are:
+  * `Type:` which requires a [Potion Effect Type](https://jd.papermc.io/paper/1.20.6/org/bukkit/potion/PotionEffectType.html) in order for it to be applied. The value cannot be empty.
+  * `Amplifier:` which requires an `Integer`. This represents what level the potion effect is.
+  * `Ambient:` which requires an `Boolean (true/false). This makes potion effect produce more, translucent, particles.
+  * `Particles:` which requires an `Boolean (true/false). This shows potion effect particles.
+
+> [!Note]
+> If you do not have the armor set equipped and fire the event again, the permanent effect will be removed.
+
+```yaml
+Events:
+  - <Event-Name>:
+      Effects:
+      - PERM_POTION:
+          - Type: HEALTH_BOOST
+            Amplifier: 0
+            Ambient: false
+            Particles: false
+```
